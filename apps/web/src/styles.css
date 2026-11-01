@@ -311,3 +311,6 @@ progress::-moz-progress-bar { background: var(--primary); border-radius: 10px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.asset-panel > .notice { margin-top: 20px; }
+.workspace:focus, .auth-main:focus, .public-share:focus, .status:focus { outline: none; }
