@@ -2,6 +2,8 @@
 
 **Secure, temporary file and code snippet sharing — built for real-world reliability.**
 
+[![CI](https://github.com/umangjain2805/SnapShare/actions/workflows/ci.yml/badge.svg)](https://github.com/umangjain2805/SnapShare/actions/workflows/ci.yml)
+
 > **Status:** Feature-complete portfolio project, tested locally (lint, typecheck, 48 unit/integration tests, browser end-to-end, k6 benchmarks). File shares stay quarantined until a malware scanner is integrated (the gate is built; the scanner is a planned pluggable step), so snippets can be shared immediately. Not deployed to AWS/hosting. See [progress](docs/progress.md).
 
 ![SnapShare workspace](docs/screenshots/ui-workspace-desktop.png)
