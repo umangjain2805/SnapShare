@@ -23,6 +23,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y redis-server
       - run: pnpm test:worker
       - run: pnpm test:browser:workspace
+      - name: Free port 6379 (apt redis-server auto-starts)
+        run: sudo systemctl stop redis-server || true
       - run: docker compose up -d --wait
       - run: pnpm storage:setup
         env:
