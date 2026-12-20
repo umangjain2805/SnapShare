@@ -48,12 +48,12 @@ function AuthPage({ signup = false }: { signup?: boolean }) {
   return <div className="auth-layout">
     <aside className="auth-story"><Brand /><div className="story-copy"><span className="eyebrow">A LITTLE LESS PERMANENT.</span><h2>Share a moment.<br />Keep control.</h2><p>A dedicated home for temporary files and code. Your secure workspace starts here.</p><div className="story-card"><ShieldCheck size={28}/><div><strong>Built with privacy in mind</strong><p>Password-protected account access and private sessions.</p></div></div></div><span className="story-footer">SMALL MOMENTS. THOUGHTFULLY SHARED.</span></aside>
     <main className="auth-main" id="main-content" tabIndex={-1}><div className="mobile-brand"><Brand /></div><div className="auth-box"><span className="pill"><LockKeyhole size={14}/> YOUR PRIVATE WORKSPACE</span><h1>{signup ? 'Make yourself at home.' : 'Welcome back.'}</h1><p className="muted">{signup ? 'Create an account to get your workspace ready.' : 'Sign in to pick up where you left off.'}</p>
-    <form onSubmit={submit} className="auth-form" aria-busy={mutation.isPending}>
+    <form onSubmit={submit} className="auth-form" aria-busy={mutation.isPending} aria-describedby={validation || mutation.error ? 'auth-error' : undefined}>
       {signup && <label>Full name<input name="name" autoComplete="name" minLength={2} maxLength={80} required placeholder="Alex Morgan" /></label>}
       <label>Email address<input name="email" type="email" autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={254} required placeholder="you@example.com" /></label>
       <label>Password<input name="password" type="password" autoComplete={signup ? 'new-password' : 'current-password'} minLength={signup ? 12 : 1} maxLength={128} required aria-describedby={signup ? 'password-help' : undefined} placeholder={signup ? 'At least 12 characters' : 'Enter your password'} /></label>
       {signup && <p id="password-help" className="hint">Use at least 12 characters. A long, unique passphrase works well.</p>}
-      {(validation || mutation.error) && <p role="alert" className="error">{validation || mutation.error?.message}</p>}
+      {(validation || mutation.error) && <p id="auth-error" role="alert" className="error">{validation || mutation.error?.message}</p>}
       <Button type="submit" disabled={mutation.isPending}>{mutation.isPending ? 'Please wait...' : signup ? 'Create account' : 'Sign in'}<ArrowUpRight size={17}/></Button>
     </form><p className="switch">{signup ? 'Already have an account?' : 'New to SnapShare?'} <Link to={signup ? '/signin' : '/signup'}>{signup ? 'Sign in' : 'Create an account'}</Link></p><div className="auth-note"><ShieldCheck size={16}/><span>Your account keeps your workspace private.</span></div></div><footer className="auth-footer">Small moments. Thoughtfully shared.</footer></main>
   </div>;

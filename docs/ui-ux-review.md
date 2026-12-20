@@ -39,4 +39,11 @@ Light-only, quiet utility with editorial headings and sturdy controls. Warm off-
 
 ## Implementation and verification
 
-To be completed after implementation. No backend/database/environment changes are in scope.
+Implemented in the frontend only; no backend, database or environment changes.
+
+- Shared Button, Brand, SectionHeading, LoadingState, EmptyState and Notice primitives, plus a tokenized stylesheet.
+- 16px body/form text, 44px minimum targets, visible focus, skip link and reduced-motion support.
+- Focus management: created share link, claimed download heading and share-details return focus.
+- Auth error is linked to the form with `aria-describedby`.
+
+Verification: `pnpm lint`, `pnpm typecheck`, `pnpm test` (48 passed), `pnpm build` and `pnpm test:browser:ui` (24 viewport checks, keyboard/focus, contrast, reduced motion) passed locally. The ui test uses mocked API fixtures. `test:browser:workspace` needs Redis and runs in CI. Screenshots: `docs/screenshots/ui-*.png`.
