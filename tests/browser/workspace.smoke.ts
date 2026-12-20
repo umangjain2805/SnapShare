@@ -163,7 +163,8 @@ try {
   expect(await page.getByRole('button', { name: 'Details Safe HTML example.txt', exact: true }).count()).toBe(0);
   await page.getByLabel('Filter shares', { exact: true }).selectOption('');
   await page.getByRole('link', { name: 'Analytics', exact: true }).click();
-  await expect(page.locator('.metric-card').filter({ hasText: 'Shares claimed' }).locator('strong')).toHaveText('2');
+  // Analytics polls every 15s and may initially return a five-second cached sample.
+  await expect(page.locator('.metric-card').filter({ hasText: 'Shares claimed' }).locator('strong')).toHaveText('2', { timeout: 20000 });
   await page.getByLabel('Activity period', { exact: true }).selectOption('30');
   await expect(page.locator('.activity-day')).toHaveCount(30);
   await page.locator('#analytics').screenshot({ path: 'test-results/analytics-desktop.png' });

@@ -7,6 +7,7 @@
   },
   "scripts": {
     "storage:setup": "pnpm --filter api storage:setup",
+    "test:browser:ui": "tsx tests/browser/ui.smoke.ts",
     "test:browser:workspace": "pnpm prepare:shared && tsx tests/browser/workspace.smoke.ts",
     "dev": "pnpm prepare:shared && pnpm -r --parallel dev",
     "lint": "eslint .",

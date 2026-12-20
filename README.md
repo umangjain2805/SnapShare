@@ -2,7 +2,19 @@
 
 **Secure, temporary file and code snippet sharing — built for real-world reliability.**
 
-> **Project status:** Phase 6 adds container/release configuration, health checks and operational/portfolio documentation (see [Phase 6](docs/phase-6.md)). Phases 1-5 implement the responsive private workspace, secure one-time sharing, notifications/cleanup, owner analytics, quotas and measured local performance checks. Normal file sharing still requires a trusted scan; scanner integration is pending. See [Phase 5 usage and limits](docs/phase-5.md), [measured performance](docs/performance.md) and [progress](docs/progress.md). Target AWS, Docker/hosting and remote CI need separate verification; no deployment is claimed.
+> **Status:** Feature-complete portfolio project, tested locally (lint, typecheck, 48 unit/integration tests, browser end-to-end, k6 benchmarks). File shares stay quarantined until a malware scanner is integrated (the gate is built; the scanner is a planned pluggable step), so snippets can be shared immediately. Not deployed to AWS/hosting. See [progress](docs/progress.md).
+
+![SnapShare workspace](docs/screenshots/ui-workspace-desktop.png)
+
+### Highlights
+
+- **One-time claim under concurrency:** atomic MongoDB update inside a transaction, so two recipients can never claim the same link.
+- **Resumable multipart uploads** straight to private S3, with incremental SHA-256 hashing in the browser.
+- **Secure by default:** Argon2id, HTTP-only cookie sessions, rate limits, and downloads streamed through the API (no reusable S3 URL).
+- **Reliable background work:** outbox pattern + Redis/BullMQ workers for notifications and storage cleanup, with reconciliation for lost jobs.
+- **Tested:** Vitest + Supertest integration tests, Playwright end-to-end, k6 benchmarks, GitHub Actions CI.
+
+**Quick start:** `pnpm install --frozen-lockfile && cp .env.example .env && pnpm services:up && pnpm storage:setup && pnpm dev`, then open http://localhost:5173 (details in [Local development](#local-development)).
 
 SnapShare is a full-stack platform for uploading files or sharing code snippets through secure links with **expiration policies, password protection, download limits, resumable uploads, notifications, and automatic cloud cleanup**.
 
@@ -444,7 +456,7 @@ Phases follow [prompt.md](prompt.md). The earlier roadmap grouped streaming/back
 - **API examples:** [API reference](docs/api.md)
 - **Demo and interview explanation:** [Portfolio guide](docs/portfolio.md)
 - **Performance evidence:** [Measured local results](docs/performance.md)
-- **Screenshots:** [Workspace](docs/screenshots/phase-5-workspace-desktop.png), [analytics desktop](docs/screenshots/phase-5-analytics-desktop.png), [analytics mobile](docs/screenshots/phase-5-analytics-mobile.png)
+- **Screenshots:** [Sign in](docs/screenshots/ui-signin-desktop.png), [recipient page](docs/screenshots/ui-recipient-desktop.png), [mobile workspace](docs/screenshots/ui-workspace-mobile.png), [Workspace](docs/screenshots/phase-5-workspace-desktop.png), [analytics desktop](docs/screenshots/phase-5-analytics-desktop.png), [analytics mobile](docs/screenshots/phase-5-analytics-mobile.png)
 - **Live app/video:** not published; use the reproducible local demo.
 
 ### Entity relationships
